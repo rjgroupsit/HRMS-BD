@@ -9,9 +9,9 @@ from app.core.config import settings
 
 
 def build_database_url() -> URL:
-    """Construct the MySQL+PyMySQL URL safely using URL.create()."""
+    """Construct the PostgreSQL+psycopg URL safely using URL.create()."""
     return URL.create(
-        drivername="mysql+pymysql",
+        drivername="postgresql+psycopg",
         username=settings.DB_USER,
         password=settings.DB_PASSWORD,
         host=settings.DB_HOST,

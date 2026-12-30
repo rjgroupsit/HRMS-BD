@@ -1,4 +1,4 @@
-"""Alembic migration environment configuration."""
+"""Alembic migration environment configuration for PostgreSQL."""
 
 from logging.config import fileConfig
 

@@ -6,8 +6,8 @@ Backend API service for **RJ Groups HRMS**, built with Python and FastAPI using 
 
 - **Framework:** FastAPI
 - **Language:** Python 3.11+
-- **Database:** MySQL
-- **ORM:** SQLAlchemy 2.x (`PyMySQL` driver)
+- **Database:** PostgreSQL
+- **ORM:** SQLAlchemy 2.x (`psycopg` 3 driver)
 - **Migrations:** Alembic
 - **Validation & Settings:** Pydantic & Pydantic Settings
 - **Authentication:** JWT (`python-jose`) & Password Hashing (`passlib[bcrypt]`)
@@ -60,9 +60,14 @@ HRMS_backend/
 └── docs/                 # Additional project documentation
 ```
 
+## Prerequisites
+
+- Python 3.11+
+- PostgreSQL 14+ installed and running locally (or accessible over the network)
+
 ## Installation
 
-Install the required Python dependencies directly:
+Install the required Python dependencies (including `psycopg[binary]` for PostgreSQL):
 
 ```bash
 pip install -r requirements.txt
@@ -71,21 +76,28 @@ pip install -r requirements.txt
 ## Environment Configuration
 
 1. Review `.env.example` for all required environment variables.
-2. Update `.env` with your local configuration values, especially `JWT_SECRET_KEY` and MySQL credentials.
+2. Update `.env` with your local configuration values, especially `JWT_SECRET_KEY` and PostgreSQL credentials.
 
-## MySQL Configuration
+## PostgreSQL Database Setup & Configuration
 
-Update the database variables in `.env`:
+1. Ensure the PostgreSQL server is installed and running.
+2. Create the PostgreSQL database (for example, using `psql`):
+
+```sql
+CREATE DATABASE rj_groups_hrms;
+```
+
+3. Update the database variables in `.env`:
 
 ```env
 DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=your_database_name
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=your_postgresql_password
+DB_NAME=rj_groups_hrms
 ```
 
-Database URL construction in `app/core/database.py` uses `sqlalchemy.engine.URL.create()` with `mysql+pymysql`, safely handling special characters in database credentials.
+Database URL construction in `app/core/database.py` uses `sqlalchemy.engine.URL.create()` with `postgresql+psycopg`, safely handling special characters in database credentials.
 
 ## Alembic Setup
 
