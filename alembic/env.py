@@ -6,6 +6,8 @@ from alembic import context
 from sqlalchemy import create_engine, pool
 
 from app.core.database import Base, build_database_url
+from app.modules.auth.models import RefreshToken  # noqa: F401
+from app.modules.users.models import Role, User  # noqa: F401
 
 # Alembic Config object providing access to values within alembic.ini.
 config = context.config
